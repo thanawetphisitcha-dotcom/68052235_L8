@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}
+<title>สั่งขนม Sweet Bakery</title>
+{% endblock %}
+
+{% block content %}
+<style>
+
+.form-container {
+    display: flex;
+    justify-content: center;
+    padding: 50px 0;
+}
+
+.form-card {
+    width: 450px;
+    background-color: #FFFDF8;
+    border: 1px solid #E6CBA8;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.form-header {
+    background-color: #C97B63;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+.form-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.form-body {
+    padding: 20px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #6B3E26;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #E6CBA8;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    color: white;
+    flex: 1;
+}
+
+.btn-submit {
+    background-color: #C97B63;
+}
+
+.btn-submit:hover {
+    background-color: #B25E46;
+}
+
+.btn-reset {
+    background-color: #8B5E3C;
+}
+
+.btn-reset:hover {
+    background-color: #6B3E26;
+}
+
+</style>
+
+<div class="form-container">
+    <div class="form-card">
+
+        <div class="form-header">
+            <h2>แบบฟอร์มสั่งขนม Sweet Bakery</h2>
+        </div>
+
+        <form action="/submit" method="POST" class="form-body">
+
+            <div class="input-group">
+                <label>ชื่อลูกค้า</label>
+                <input type="text" name="customer_name" placeholder="กรุณากรอกชื่อ-นามสกุล" required>
+            </div>
+
+            <div class="input-group">
+                <label>เบอร์โทรศัพท์</label>
+                <input type="tel" name="phone" placeholder="เช่น 0812345678" required>
+            </div>
+
+            <div class="input-group">
+                <label>เลือกเมนูขนม</label>
+                <select name="menu">
+                    <option>Chocolate Cake</option>
+                    <option>Strawberry Cake</option>
+                    <option>Croissant</option>
+                    <option>Cheesecake</option>
+                    <option>Cookies</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>จำนวน</label>
+                <input type="number" name="quantity" min="1" required>
+            </div>
+
+            <div class="input-group">
+                <label>วันที่ต้องการรับสินค้า</label>
+                <input type="date" name="pickup_date" required>
+            </div>
+
+            <div class="input-group">
+                <label>ข้อความบนเค้ก (ถ้ามี)</label>
+                <input type="text" name="cake_message" placeholder="เช่น Happy Birthday">
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn btn-submit">สั่งขนม</button>
+                <button type="reset" class="btn btn-reset">ล้างข้อมูล</button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

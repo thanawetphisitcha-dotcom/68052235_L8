@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}
+<title>หน้าแรกของเว็บไซต์</title>
+{% endblock %}
+
+{% block content %}
+<style>
+    body{
+        background:#FFF5E4;
+    }
+
+    .container-content {
+        max-width: 1000px;
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+
+    .main-title {
+        color: #6B3E26;
+        font-size: 1.6rem;
+        margin-bottom: 30px;
+        font-weight: bold;
+        text-align:center;
+    }
+
+    .card {
+        background: #FFFDF8;
+        border: 1px solid #E6CBA8;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        transition: 0.3s;
+    }
+
+    .card:hover{
+        transform: translateY(-5px);
+    }
+
+    .card h3 {
+        margin-top: 0;
+        border-bottom: 2px solid #F3E2C7;
+        padding-bottom: 10px;
+        color: #8B5E3C;
+    }
+
+    .card-body {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+        margin-top: 15px;
+    }
+
+    .card-body img {
+        width: 300px;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .card-body p {
+        flex: 1;
+        margin: 0;
+        line-height: 1.7;
+        color: #3A2E2E;
+    }
+
+    .map-section {
+        background: #FFFDF8;
+        border: 1px solid #E6CBA8;
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 30px;
+    }
+
+    .map-section h3{
+        color:#8B5E3C;
+    }
+
+    .map-container {
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid #E6CBA8;
+        margin-top: 15px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .card-body {
+            flex-direction: column;
+        }
+
+        .card-body img {
+            width: 100%;
+            height: auto;
+        }
+    }
+</style>
+
+
+<div class="container-content">
+    <header>
+        <h1 class="main-title">Sweet Bakery เป็นร้านเบเกอรี่โฮมเมดที่เน้นวัตถุดิบคุณภาพดีอบสดใหม่ทุกวัน เพื่อให้ลูกค้าได้ลิ้มลองขนมที่อร่อยและปลอดภัย</h1>
+    </header>
+
+    <section class="content-section">
+    <div class="card">
+        <h3>สินค้า</h3>
+        <div class="card-body">
+            <img src="https://images.pexels.com/photos/30153444/pexels-photo-30153444.jpeg" alt="Product Image">
+            <p>ร้านของเราจำหน่ายขนมเบเกอรี่หลากหลายชนิด เช่น ครัวซองต์ เค้ก คุกกี้ และขนมปังโฮมเมดที่อบสดใหม่ทุกวัน เราเลือกใช้วัตถุดิบคุณภาพดี เพื่อให้ลูกค้าได้ลิ้มลองรสชาติที่หอม อร่อย และสดใหม่ในทุกคำ</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>บริการ</h3>
+        <div class="card-body">
+            <img src="https://images.pexels.com/photos/30158835/pexels-photo-30158835.jpeg" alt="Service Image">
+            <p>เรามีบริการรับทำเค้กตามสั่งสำหรับโอกาสพิเศษ เช่น เค้กวันเกิด เค้กงานเลี้ยง และเค้กเทศกาลต่างๆ พร้อมทั้งบริการจัดชุดขนมสำหรับงานประชุม งานเลี้ยง และบริการจัดส่งในพื้นที่ใกล้เคียง</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>เกี่ยวกับเรา</h3>
+        <div class="card-body">
+            <img src="https://images.pexels.com/photos/33650388/pexels-photo-33650388.jpeg" alt="About Us Image">
+            <p>Sweet Bakery เป็นร้านเบเกอรี่โฮมเมดที่ตั้งใจสร้างสรรค์ขนมอบที่มีคุณภาพ ด้วยสูตรเฉพาะของทางร้านและการอบสดใหม่ทุกวัน เรามุ่งมั่นที่จะมอบความสุขและรอยยิ้มให้กับลูกค้าผ่านรสชาติของขนมที่อร่อยและอบอุ่นเหมือนทำจากบ้าน</p>
+        </div>
+    </div>
+</section>
+
+    <section class="map-section">
+        <h3>แสดงแผนที่ใน Google Map</h3>
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3875.5509!2d100.5231!3d13.7367!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDQ0JzEyLjYiTiAxMDDCsDMxJzIzLjEiRQ!5e0!3m2!1sth!2sth!4v123456789" 
+                width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe>
+        </div>
+    </section>
+</div>
+{% endblock %}
